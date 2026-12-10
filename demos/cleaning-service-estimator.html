@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial &amp; Residential Cleaning Quote Tool — ForgeFlow Studio Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-light: #f8fafc;
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 52%, #10b981 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: #f8fafc;
+      line-height: 1.55;
+    }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; margin: 0; letter-spacing: -0.02em; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .topbar-inner {
+      width: min(1140px, calc(100% - 2rem));
+      margin-inline: auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.14); }
+    .demo-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .page-wrap {
+      width: min(1140px, calc(100% - 2rem));
+      margin: 2.2rem auto 4rem;
+    }
+    .hero-mini { margin-bottom: 2rem; }
+    .hero-mini h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 0.45rem; }
+    .hero-mini p { margin: 0; color: #94a3b8; max-width: 65ch; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+    .panel-light {
+      background: var(--bg-light);
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .panel-dark {
+      background: linear-gradient(160deg, #111827 0%, #0b0f19 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 1.85rem;
+    }
+    .mode-tabs, .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .pill-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 0.72rem 0.6rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pill-btn span { display: block; font-size: 0.74rem; font-weight: 500; color: #64748b; }
+    .pill-btn.active {
+      border-color: var(--emerald);
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stepper-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stepper-ctrl { display: flex; align-items: center; gap: 0.65rem; }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .addon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .addon-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .total-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--emerald); }
+    .total-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin: 0.35rem 0;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .savings-pill {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+    }
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.9rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; color: #cbd5e1; }
+    .btn-print {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .mode-tabs, .freq-grid, .stepper-row, .addon-grid { grid-template-columns: 1fr; } }
+    @media print {
+      .topbar, .btn-print { display: none; }
+      body { background: #ffffff; color: #0f172a; }
+      .panel-dark { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+      .summary-row { color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="back-link">&larr; Back to ForgeFlow Studio</a>
+      <span class="demo-pill">Live Demo &bull; Local Service Companies</span>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="hero-mini">
+      <h1>Commercial &amp; Residential Cleaning Quote Tool</h1>
+      <p>Switch between residential rooms and commercial office square footage, apply recurring frequency discounts, and estimate crew duration.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="panel-light">
+        <div>
+          <strong style="display:block; margin-bottom:0.55rem;">Property Type</strong>
+          <div class="mode-tabs" id="propTabs">
+            <button type="button" class="pill-btn active" data-mode="residential" data-base="95">Residential Home</button>
+            <button type="button" class="pill-btn" data-mode="residential" data-base="75">Apartment / Condo</button>
+            <button type="button" class="pill-btn" data-mode="commercial" data-base="120">Commercial Office</button>
+          </div>
+        </div>
+
+        <div id="resControls" class="stepper-row">
+          <div class="stepper-box">
+            <strong>Bedrooms</strong>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="beds" data-delta="-1">-</button>
+              <span id="bedsVal">3</span>
+              <button type="button" class="step-btn" data-target="beds" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <strong>Bathrooms</strong>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="baths" data-delta="-1">-</button>
+              <span id="bathsVal">2</span>
+              <button type="button" class="step-btn" data-target="baths" data-delta="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="comControls" class="hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:0.45rem;">
+            <label for="officeSqft">Office Area (Sq. Ft.)</label>
+            <span id="officeSqftVal">2,500 sq ft</span>
+          </div>
+          <input type="range" id="officeSqft" min="800" max="12000" step="250" value="2500" style="width:100%; accent-color:#10b981;" />
+        </div>
+
+        <div>
+          <strong style="display:block; margin-bottom:0.55rem;">Cleaning Frequency</strong>
+          <div class="freq-grid" id="freqGrid">
+            <button type="button" class="pill-btn" data-disc="0">One-Time<span>Standard Rate</span></button>
+            <button type="button" class="pill-btn active" data-disc="0.15">Bi-Weekly<span>Save 15%</span></button>
+            <button type="button" class="pill-btn" data-disc="0.25">Weekly<span>Save 25%</span></button>
+          </div>
+        </div>
+
+        <div>
+          <strong style="display:block; margin-bottom:0.55rem;">Specialty Add-Ons</strong>
+          <div class="addon-grid">
+            <label class="addon-item"><input type="checkbox" class="clean-addon" value="45" /> Inside Fridge (+$45)</label>
+            <label class="addon-item"><input type="checkbox" class="clean-addon" value="40" /> Inside Oven (+$40)</label>
+            <label class="addon-item"><input type="checkbox" class="clean-addon" value="65" /> Interior Windows (+$65)</label>
+            <label class="addon-item"><input type="checkbox" class="clean-addon" value="85" /> Carpet Steam (+$85)</label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-dark">
+        <span class="total-kicker">Estimated Per-Visit Quote</span>
+        <div class="total-price" id="cleanTotal">$183</div>
+        <div class="savings-pill" id="savingsLine">Bi-Weekly Discount Applied: -$32/visit</div>
+
+        <div class="summary-rows">
+          <div class="summary-row"><span>Base &amp; Space Subtotal</span><strong id="subTotal">$215</strong></div>
+          <div class="summary-row"><span>Add-Ons Total</span><strong id="addonTotal">$0</strong></div>
+          <div class="summary-row"><span>Estimated Crew Time</span><strong id="crewTime">3.2 hrs (2 Cleaners)</strong></div>
+        </div>
+
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save Cleaning Quote</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    let mode = "residential";
+    let baseRate = 95;
+    let beds = 3;
+    let baths = 2;
+    let discount = 0.15;
+
+    const resControls = document.getElementById("resControls");
+    const comControls = document.getElementById("comControls");
+    const officeSqftEl = document.getElementById("officeSqft");
+    const cleanAddons = document.querySelectorAll(".clean-addon");
+
+    const calc = () => {
+      let spaceCost = 0;
+      let hours = 2.0;
+
+      if (mode === "residential") {
+        spaceCost = baseRate + beds * 24 + baths * 24;
+        hours = 1.5 + beds * 0.4 + baths * 0.45;
+      } else {
+        const sqft = Number(officeSqftEl.value);
+        document.getElementById("officeSqftVal").textContent = `${sqft.toLocaleString("en-US")} sq ft`;
+        spaceCost = baseRate + sqft * 0.085;
+        hours = 1.5 + sqft / 900;
+      }
+
+      let addons = 0;
+      cleanAddons.forEach((cb) => { if (cb.checked) addons += Number(cb.value); });
+
+      const subtotal = spaceCost + addons;
+      const saved = Math.round(subtotal * discount);
+      const finalTotal = Math.round(subtotal - saved);
+
+      document.getElementById("cleanTotal").textContent = `$${finalTotal}`;
+      document.getElementById("subTotal").textContent = `$${Math.round(spaceCost)}`;
+      document.getElementById("addonTotal").textContent = `$${addons}`;
+      document.getElementById("crewTime").textContent = `${hours.toFixed(1)} hrs (2 Cleaners)`;
+      document.getElementById("savingsLine").textContent =
+        discount > 0
+          ? `${Math.round(discount * 100)}% Recurring Discount Applied: -$${saved}/visit`
+          : "One-Time Standard Rate (Switch to Weekly for 25% off)";
+    };
+
+    document.querySelectorAll("#propTabs .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#propTabs .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        baseRate = Number(btn.dataset.base);
+        resControls.classList.toggle("hidden", mode !== "residential");
+        comControls.classList.toggle("hidden", mode !== "commercial");
+        calc();
+      });
+    });
+
+    document.querySelectorAll("#freqGrid .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#freqGrid .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        discount = Number(btn.dataset.disc);
+        calc();
+      });
+    });
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const delta = Number(btn.dataset.delta);
+        if (btn.dataset.target === "beds") {
+          beds = Math.max(1, Math.min(8, beds + delta));
+          document.getElementById("bedsVal").textContent = beds;
+        } else {
+          baths = Math.max(1, Math.min(6, baths + delta));
+          document.getElementById("bathsVal").textContent = baths;
+        }
+        calc();
+      });
+    });
+
+    officeSqftEl.addEventListener("input", calc);
+    cleanAddons.forEach((cb) => cb.addEventListener("change", calc));
+    calc();
+  </script>
+</body>
+</html>

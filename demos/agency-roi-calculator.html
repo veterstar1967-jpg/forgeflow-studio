@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Agency &amp; Ad Spend ROI Calculator — ForgeFlow Studio Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-light: #f8fafc;
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 52%, #10b981 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: #f8fafc;
+      line-height: 1.55;
+    }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; margin: 0; letter-spacing: -0.02em; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .topbar-inner {
+      width: min(1140px, calc(100% - 2rem));
+      margin-inline: auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.14); }
+    .demo-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.2);
+      color: #a5f3fc;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+    .page-wrap {
+      width: min(1140px, calc(100% - 2rem));
+      margin: 2.2rem auto 4rem;
+    }
+    .hero-mini { margin-bottom: 2rem; }
+    .hero-mini h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 0.45rem; }
+    .hero-mini p { margin: 0; color: #94a3b8; max-width: 65ch; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+    .panel-light {
+      background: var(--bg-light);
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .panel-dark {
+      background: linear-gradient(160deg, #111827 0%, #0b0f19 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 1.85rem;
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+    .val-badge {
+      background: #ecfeff;
+      color: #0e7490;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .kpi-box span { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.25rem; }
+    .kpi-box strong { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.45rem; color: #ffffff; }
+    .kpi-box.kpi-accent strong {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .bars-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; }
+    .bar-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .btn-print {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media print {
+      .topbar, .btn-print { display: none; }
+      body { background: #ffffff; color: #0f172a; }
+      .panel-dark { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+      .kpi-box strong { color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="back-link">&larr; Back to ForgeFlow Studio</a>
+      <span class="demo-pill">Live Demo &bull; B2B Agencies &amp; SaaS</span>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="hero-mini">
+      <h1>Marketing Agency &amp; Ad Spend ROI Calculator</h1>
+      <p>Model monthly ad spend, cost per click, funnel conversion rate, and customer lifetime value to forecast ROAS and net profit.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="panel-light">
+        <div>
+          <div class="field-label">
+            <label for="adSpend">Monthly Ad Budget</label>
+            <span class="val-badge" id="adSpendVal">$5,000</span>
+          </div>
+          <input type="range" id="adSpend" min="1000" max="50000" step="500" value="5000" />
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="cpc">Average Cost Per Click (CPC)</label>
+            <span class="val-badge" id="cpcVal">$2.50</span>
+          </div>
+          <input type="range" id="cpc" min="0.5" max="15" step="0.25" value="2.5" />
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="cvr">Landing Page Conversion Rate</label>
+            <span class="val-badge" id="cvrVal">3.2%</span>
+          </div>
+          <input type="range" id="cvr" min="0.5" max="12" step="0.1" value="3.2" />
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="ltv">Customer Lifetime Value (LTV)</label>
+            <span class="val-badge" id="ltvVal">$420</span>
+          </div>
+          <input type="range" id="ltv" min="100" max="3000" step="20" value="420" />
+        </div>
+      </section>
+
+      <aside class="panel-dark">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span>Est. Monthly Clicks</span>
+            <strong id="kpiClicks">2,000</strong>
+          </div>
+          <div class="kpi-box">
+            <span>New Customers / Mo</span>
+            <strong id="kpiCustomers">64</strong>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <span>Projected Revenue</span>
+            <strong id="kpiRevenue">$26,880</strong>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <span>Projected ROAS</span>
+            <strong id="kpiRoas">5.38x</strong>
+          </div>
+        </div>
+
+        <div class="bars-card">
+          <div>
+            <div class="bar-head"><span>Ad Spend</span><strong id="lblSpend">$5,000</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barSpend" style="width: 20%; background: #6366f1;"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Gross Revenue</span><strong id="lblRev">$26,880</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barRev" style="width: 100%; background: #06b6d4;"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Net Profit (After Ad Spend)</span><strong id="lblProfit">$21,880</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barProfit" style="width: 81%; background: #10b981;"></div></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save ROI Report</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const adSpendEl = document.getElementById("adSpend");
+    const cpcEl = document.getElementById("cpc");
+    const cvrEl = document.getElementById("cvr");
+    const ltvEl = document.getElementById("ltv");
+
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    const updateROI = () => {
+      const spend = Number(adSpendEl.value);
+      const cpc = Number(cpcEl.value);
+      const cvr = Number(cvrEl.value);
+      const ltv = Number(ltvEl.value);
+
+      document.getElementById("adSpendVal").textContent = fmt(spend);
+      document.getElementById("cpcVal").textContent = `$${cpc.toFixed(2)}`;
+      document.getElementById("cvrVal").textContent = `${cvr.toFixed(1)}%`;
+      document.getElementById("ltvVal").textContent = fmt(ltv);
+
+      const clicks = Math.round(spend / cpc);
+      const customers = Math.max(1, Math.round(clicks * (cvr / 100)));
+      const revenue = customers * ltv;
+      const netProfit = revenue - spend;
+      const roas = revenue / spend;
+
+      document.getElementById("kpiClicks").textContent = clicks.toLocaleString("en-US");
+      document.getElementById("kpiCustomers").textContent = customers.toLocaleString("en-US");
+      document.getElementById("kpiRevenue").textContent = fmt(revenue);
+      document.getElementById("kpiRoas").textContent = `${roas.toFixed(2)}x`;
+
+      document.getElementById("lblSpend").textContent = fmt(spend);
+      document.getElementById("lblRev").textContent = fmt(revenue);
+      document.getElementById("lblProfit").textContent = fmt(netProfit);
+
+      const maxVal = Math.max(revenue, spend, 1);
+      document.getElementById("barSpend").style.width = `${Math.min(100, (spend / maxVal) * 100)}%`;
+      document.getElementById("barRev").style.width = `${Math.min(100, (revenue / maxVal) * 100)}%`;
+      document.getElementById("barProfit").style.width = `${Math.max(0, Math.min(100, (netProfit / maxVal) * 100))}%`;
+    };
+
+    [adSpendEl, cpcEl, cvrEl, ltvEl].forEach((el) => el.addEventListener("input", updateROI));
+    updateROI();
+  </script>
+</body>
+</html>

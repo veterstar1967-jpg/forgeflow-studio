@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeFlow Studio — Interactive Web Tools, Promo Videos &amp; Commercial PDFs</title>
+  <meta name="description" content="ForgeFlow Studio builds interactive web calculators, 30–60s promo videos with English voiceovers, and branded commercial PDFs for US &amp; EU businesses. Delivered in 24–48 hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphism Top Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="ForgeFlow Studio Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5C20 7.88 18.88 9 17.5 9H9V11.5H15.5C16.88 11.5 18 12.62 18 14C18 15.38 16.88 16.5 15.5 16.5H9V18.5C9 19.88 7.88 21 6.5 21C5.12 21 4 19.88 4 18.5V6.5Z" fill="white"/>
+          </svg>
+        </span>
+        <span class="brand-text">ForgeFlow <span>Studio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#showcase">Showcase</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-nav-cta">
+          <span>Start a Project</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#showcase" class="mobile-link">Showcase</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#process" class="mobile-link">Process</a>
+      <a href="#pricing" class="mobile-link">Pricing</a>
+      <a href="#contact" class="btn-primary mobile-cta">Start a Project</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. Hero Section (Dark Vibrant + Mini Interactive Hook) -->
+    <section class="hero">
+      <div class="hero-bg-orbs" aria-hidden="true">
+        <span class="orb orb-indigo"></span>
+        <span class="orb orb-cyan"></span>
+        <span class="orb orb-emerald"></span>
+      </div>
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <!-- Left Side -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            24–48h Turnaround &bull; US &amp; EU Clients
+          </div>
+          <h1>
+            We Build <span class="gradient-text">Interactive Web Tools</span>, Promo Videos &amp; Commercial PDFs That Win Clients
+          </h1>
+          <p class="hero-sub">
+            Turn passive website visitors into qualified leads and signed contracts. Custom-built calculators, crisp 30–60s explainers, and branded sales guides—delivered fast with 100% ownership and zero monthly fees.
+          </p>
+          <div class="hero-ctas">
+            <a href="#showcase" class="btn-primary">
+              Explore Interactive Demos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn-glass">Get a Custom Quote</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>+2.4x</strong>
+              <span>Avg. Lead Lift</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>24–48h</strong>
+              <span>Delivery Speed</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>$0/mo</strong>
+              <span>Recurring Fees</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Mini Lead-Gain Preview Widget -->
+        <aside class="hero-widget-card" aria-label="Mini Lead-Gain Preview Widget">
+          <div class="widget-header">
+            <div>
+              <span class="widget-kicker">LIVE CONVERSION PREVIEW</span>
+              <h2>Mini Lead-Gain Calculator</h2>
+            </div>
+            <span class="widget-badge">Interactive</span>
+          </div>
+
+          <div class="widget-controls">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="heroTraffic">Monthly Website Visitors</label>
+                <span class="slider-val" id="heroTrafficVal">2,500</span>
+              </div>
+              <input type="range" id="heroTraffic" min="500" max="25000" step="250" value="2500" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="heroCvr">Current Site Conversion</label>
+                <span class="slider-val" id="heroCvrVal">1.8%</span>
+              </div>
+              <input type="range" id="heroCvr" min="0.5" max="6.0" step="0.1" value="1.8" />
+            </div>
+          </div>
+
+          <div class="widget-results">
+            <div class="result-compare">
+              <div class="compare-box">
+                <span class="compare-label">Static Contact Form</span>
+                <strong id="heroCurrentLeads">45 leads/mo</strong>
+              </div>
+              <div class="compare-arrow" aria-hidden="true">&rarr;</div>
+              <div class="compare-box compare-highlight">
+                <span class="compare-label">With Interactive Tool</span>
+                <strong id="heroProjectedLeads">108 leads/mo</strong>
+              </div>
+            </div>
+
+            <div class="gain-banner">
+              <div>
+                <span class="gain-title">Estimated Extra Leads / Month</span>
+                <span class="gain-sub">Based on 2.4x interactive estimator lift</span>
+              </div>
+              <span class="gain-number" id="heroExtraLeads">+63</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="widget-cta">
+            Build this for my business &rarr;
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Filterable Showcase & Live Demos (#showcase) -->
+    <section id="showcase" class="section section-light">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-head">
+            <span class="section-kicker">Interactive Portfolio</span>
+            <h2>Live Demos, Promo Media &amp; Commercial PDFs</h2>
+            <p>Filter by asset type and test our interactive tools in real time—no sign-ups or paywalls.</p>
+          </div>
+
+          <!-- Interactive Portfolio Filter Tabs -->
+          <div class="filter-tabs" role="tablist" aria-label="Filter portfolio projects">
+            <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+            <button class="filter-pill" type="button" data-filter="calculators" role="tab" aria-selected="false">Web Calculators</button>
+            <button class="filter-pill" type="button" data-filter="video" role="tab" aria-selected="false">Video &amp; Voiceover</button>
+            <button class="filter-pill" type="button" data-filter="pdfs" role="tab" aria-selected="false">Commercial PDFs</button>
+          </div>
+        </div>
+
+        <!-- Bento Showcase Grid -->
+        <div class="showcase-grid" id="showcaseGrid">
+          <!-- Calculator 1 -->
+          <article class="bento-card showcase-item" data-category="calculators">
+            <div class="card-top-row">
+              <span class="cat-tag tag-indigo">Web Calculator &bull; Contractors</span>
+              <span class="metric-chip">Avg. +38% Quote Requests</span>
+            </div>
+            <h3>Home Remodeling &amp; Kitchen Cost Estimator</h3>
+            <p>Interactive scope builder with sq. ft. slider, Standard / Mid-Range / Luxury tiers, cabinetry &amp; countertop selectors, and printable itemized quotes.</p>
+            <div class="mini-preview-strip">
+              <span>Live Sq. Ft. Math</span>
+              <span>60-Mo Financing</span>
+              <span>Print / PDF Quote</span>
+            </div>
+            <a href="demos/remodel-quote-calculator.html" class="card-action-link">
+              Launch Live Calculator
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Calculator 2 -->
+          <article class="bento-card showcase-item" data-category="calculators">
+            <div class="card-top-row">
+              <span class="cat-tag tag-cyan">Web Calculator &bull; B2B &amp; SaaS</span>
+              <span class="metric-chip">Built for Pitch Decks</span>
+            </div>
+            <h3>Marketing Agency &amp; Ad Spend ROI Calculator</h3>
+            <p>Real-time paid acquisition modeler forecasting monthly clicks, new customers, projected revenue, net profit, and ROAS with dynamic comparison bars.</p>
+            <div class="mini-preview-strip">
+              <span>ROAS &amp; Net Profit</span>
+              <span>Visual Bar Chart</span>
+              <span>Instant Shareable</span>
+            </div>
+            <a href="demos/agency-roi-calculator.html" class="card-action-link">
+              Launch Live Calculator
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Calculator 3 -->
+          <article class="bento-card showcase-item" data-category="calculators">
+            <div class="card-top-row">
+              <span class="cat-tag tag-emerald">Web Calculator &bull; Local Services</span>
+              <span class="metric-chip">25% Recurring Discount Logic</span>
+            </div>
+            <h3>Commercial &amp; Residential Cleaning Quote Tool</h3>
+            <p>Adaptive estimator switching between residential rooms and commercial square footage, with recurring frequency discounts and specialty add-ons.</p>
+            <div class="mini-preview-strip">
+              <span>Home / Office Modes</span>
+              <span>Crew Time Estimate</span>
+              <span>Add-on Checkboxes</span>
+            </div>
+            <a href="demos/cleaning-service-estimator.html" class="card-action-link">
+              Launch Live Calculator
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Media Card 4: Video + Voiceover (Dark Vibrant Bento) -->
+          <article class="bento-card bento-dark showcase-item span-2-desktop" data-category="video">
+            <div class="media-card-split">
+              <div class="media-card-copy">
+                <span class="cat-tag tag-glow-purple">Video &amp; Voiceover</span>
+                <h3>30-Sec SaaS &amp; Service Promo Video + English Voiceover</h3>
+                <p>High-retention 30–60 second product &amp; service explainers with dynamic motion graphics, kinetic captions, licensed music, and native-sounding US/UK English voiceovers.</p>
+                <div class="audio-bar-box" id="audioSlot">
+                  <div class="audio-bar-top">
+                    <span class="audio-title">
+                      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                      Voiceover Sample (MP3)
+                    </span>
+                    <code>assets/demo-voiceover.mp3</code>
+                  </div>
+                  <audio controls preload="metadata">
+                    <source src="assets/demo-voiceover.mp3" type="audio/mpeg" />
+                    Your browser does not support HTML5 audio.
+                  </audio>
+                </div>
+              </div>
+
+              <div class="video-frame" id="videoSlot">
+                <video id="demoVideo" controls preload="metadata" playsinline>
+                  <source src="assets/demo-video.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+                <div class="video-overlay" id="videoPlaceholder">
+                  <button type="button" class="play-orb" id="videoPlayTrigger" aria-label="Play promo video sample">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </button>
+                  <div class="overlay-caption">
+                    <strong>Promo Video Player Ready</strong>
+                    <span>Click to play 30-second promo demo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Media Card 5: Commercial PDF Guide (Dark Vibrant Bento) -->
+          <article class="bento-card bento-dark bento-pdf showcase-item" data-category="pdfs">
+            <div class="card-top-row">
+              <span class="cat-tag tag-glow-emerald">Commercial PDF</span>
+              <span class="metric-chip-dark">Print &amp; Email Ready</span>
+            </div>
+            <h3>10-Page Branded Commercial Price Guide &amp; SOP Binder</h3>
+            <p>Polished multi-page PDF brochures, tiered rate cards, and client onboarding binders built to elevate perceived value and close higher-ticket deals.</p>
+
+            <div class="pdf-mockup-stage">
+              <div class="pdf-sheet-back" aria-hidden="true"></div>
+              <div class="pdf-sheet-front">
+                <div class="pdf-sheet-header">
+                  <span class="pdf-badge">PDF &bull; 10 PAGES</span>
+                  <span class="pdf-year">2026 EDITION</span>
+                </div>
+                <div class="pdf-sheet-title">Commercial Service &amp; Pricing Guide</div>
+                <div class="pdf-sheet-lines" aria-hidden="true">
+                  <span></span><span></span><span class="short"></span>
+                </div>
+                <div class="pdf-sheet-footer">
+                  <code>assets/sample-guide.pdf</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-actions">
+              <a href="assets/sample-guide.pdf" target="_blank" rel="noopener" class="btn-glass-sm">Preview Sample PDF</a>
+              <a href="assets/sample-guide.pdf" download class="btn-gradient-sm">Download PDF</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Services & Transparent Packages (#services & #pricing) -->
+    <section id="services" class="section section-dark">
+      <div id="pricing" class="pricing-anchor" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker kicker-dark">Services &amp; Transparent Packages</span>
+          <h2>Simple Flat-Rate Pricing. Zero Monthly Subscriptions.</h2>
+          <p>Pay once, own 100% of your source files, and embed anywhere—WordPress, Webflow, Wix, Shopify, or custom HTML.</p>
+        </div>
+
+        <div class="pricing-bento">
+          <!-- Package 1 -->
+          <article class="price-card">
+            <div class="price-top">
+              <span class="pkg-pill pill-indigo">Interactive Web Tool</span>
+              <h3>Custom Interactive Calculator</h3>
+              <div class="price-amount">$75 – $149</div>
+              <p class="price-desc">Turn curious visitors into qualified leads with instant pricing or ROI math.</p>
+            </div>
+            <ul class="pkg-list">
+              <li>Single or multi-step custom estimator</li>
+              <li>Branded colors, fonts &amp; currency</li>
+              <li>Print / Save Quote button included</li>
+              <li>1-line embed for any website builder</li>
+            </ul>
+            <button type="button" class="btn-pkg select-pkg-btn" data-package="Custom Interactive Calculator ($75–$149)">
+              Select Calculator
+            </button>
+          </article>
+
+          <!-- Package 2 -->
+          <article class="price-card">
+            <div class="price-top">
+              <span class="pkg-pill pill-emerald">Sales Collateral</span>
+              <h3>Commercial PDF Guide / Price List</h3>
+              <div class="price-amount">$65</div>
+              <p class="price-desc">High-trust branded PDFs that make your business look like an industry leader.</p>
+            </div>
+            <ul class="pkg-list">
+              <li>5–10 page custom layout &amp; typography</li>
+              <li>Tiered pricing tables &amp; scope matrix</li>
+              <li>Clickable links &amp; QR code ready</li>
+              <li>Web-optimized + print-ready PDF</li>
+            </ul>
+            <button type="button" class="btn-pkg select-pkg-btn" data-package="Commercial PDF Guide / Price List ($65)">
+              Select PDF Guide
+            </button>
+          </article>
+
+          <!-- Package 3 -->
+          <article class="price-card">
+            <div class="price-top">
+              <span class="pkg-pill pill-cyan">Motion &amp; Audio</span>
+              <h3>Promo Explainer Video + Pro Voiceover</h3>
+              <div class="price-amount">$95</div>
+              <p class="price-desc">Punchy 30–60s promo videos engineered for landing pages, ads, and social.</p>
+            </div>
+            <ul class="pkg-list">
+              <li>30–60 sec scriptwriting &amp; storyboard</li>
+              <li>Native-sounding English voiceover</li>
+              <li>Dynamic captions &amp; licensed music</li>
+              <li>16:9 landscape + 9:16 vertical cuts</li>
+            </ul>
+            <button type="button" class="btn-pkg select-pkg-btn" data-package="Promo Explainer Video + Pro Voiceover ($95)">
+              Select Promo Video
+            </button>
+          </article>
+
+          <!-- Package 4: Most Popular -->
+          <article class="price-card price-card-featured">
+            <div class="featured-ribbon">Most Popular &bull; Save $69</div>
+            <div class="price-top">
+              <span class="pkg-pill pill-gradient">Complete Launch Kit</span>
+              <h3>All-In-One Growth Bundle</h3>
+              <div class="price-amount">$240</div>
+              <p class="price-desc">Everything you need to upgrade your landing page conversion rate in 48 hours.</p>
+            </div>
+            <ul class="pkg-list">
+              <li>Custom Interactive Web Calculator</li>
+              <li>10-Page Branded Commercial PDF Guide</li>
+              <li>45-Sec Promo Video + Pro Voiceover</li>
+              <li>Priority 48-hour delivery &amp; 2 revisions</li>
+            </ul>
+            <button type="button" class="btn-pkg btn-pkg-featured select-pkg-btn" data-package="All-In-One Growth Bundle ($240)">
+              Select Growth Bundle
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3-Step Fast Workflow (#process) -->
+    <section id="process" class="section section-light">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">3-Step Fast Workflow</span>
+          <h2>From Brief to Live Conversion Asset in 48 Hours</h2>
+          <p>No bloated agency retainers or endless discovery calls. Just fast, senior-level execution.</p>
+        </div>
+
+        <div class="stepper-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Send Your Idea <span class="step-time">(15 min)</span></h3>
+            <p>Share your website URL, pricing logic, or rough notes via our quick configurator below. No formal brief required.</p>
+          </div>
+
+          <div class="step-connector" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>We Build &amp; Polish <span class="step-time">(24–48h)</span></h3>
+            <p>We design, code, voice, and format your custom asset to match your brand identity, then send a live preview link.</p>
+          </div>
+
+          <div class="step-connector" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Launch &amp; Own 100% <span class="step-time">(No Monthly Fees)</span></h3>
+            <p>Receive clean, dependency-free files ready to embed on your site or send to prospects—yours forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Direct Inquiry Section (#contact) -->
+    <section id="contact" class="section section-dark contact-section">
+      <div class="container">
+        <div class="contact-bento">
+          <div class="contact-info">
+            <span class="section-kicker kicker-dark">Start a Project</span>
+            <h2>Configure Your Asset &amp; Get a Fast Quote</h2>
+            <p>Select the service you need, tell us your niche, and launch a pre-formatted inquiry directly to our studio inbox. Typical reply time: under 4 business hours.</p>
+
+            <div class="direct-email-card">
+              <div>
+                <span class="email-label">Direct Studio Email</span>
+                <strong id="studioEmail">veterstar1967@gmail.com</strong>
+              </div>
+              <button type="button" class="btn-copy-email" id="copyEmailBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy Email
+              </button>
+            </div>
+
+            <div class="contact-guarantees">
+              <span>&#10003; 100% Code &amp; File Ownership</span>
+              <span>&#10003; US &amp; EU Friendly Timezones</span>
+              <span>&#10003; 24–48h Turnaround</span>
+            </div>
+          </div>
+
+          <form class="configurator-form" id="inquiryForm">
+            <div class="form-block">
+              <label class="form-label">1. Choose Service(s)</label>
+              <div class="service-pills" id="servicePills" role="group" aria-label="Select services">
+                <button type="button" class="service-pill active" data-service="Custom Interactive Calculator ($75–$149)">Interactive Calculator</button>
+                <button type="button" class="service-pill" data-service="Commercial PDF Guide / Price List ($65)">Commercial PDF</button>
+                <button type="button" class="service-pill" data-service="Promo Explainer Video + Pro Voiceover ($95)">Promo Video + VO</button>
+                <button type="button" class="service-pill" data-service="All-In-One Growth Bundle ($240)">All-In-One Bundle ($240)</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-block">
+                <label class="form-label" for="clientName">Your Name</label>
+                <input type="text" id="clientName" placeholder="e.g. Alex Morgan" required />
+              </div>
+              <div class="form-block">
+                <label class="form-label" for="clientNiche">Industry / Niche</label>
+                <input type="text" id="clientNiche" placeholder="e.g. Kitchen Remodeling, B2B SaaS" required />
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="form-label" for="clientGoal">Project Goal &amp; Key Details</label>
+              <textarea id="clientGoal" rows="4" placeholder="Briefly describe what your calculator, PDF, or promo video should accomplish..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit-full">
+              Open Formatted Email to ForgeFlow Studio
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>ForgeFlow Studio</strong>
+        <span>Interactive Web Tools, Promo Videos &amp; Commercial PDFs</span>
+      </div>
+      <div class="footer-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 ForgeFlow Studio. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

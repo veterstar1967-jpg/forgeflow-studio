@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Remodeling &amp; Kitchen Cost Estimator — ForgeFlow Studio Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-dark-2: #111827;
+      --bg-light: #f8fafc;
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 52%, #10b981 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: #f8fafc;
+      line-height: 1.55;
+    }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; margin: 0; letter-spacing: -0.02em; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .topbar-inner {
+      width: min(1140px, calc(100% - 2rem));
+      margin-inline: auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.14); }
+    .demo-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+    .page-wrap {
+      width: min(1140px, calc(100% - 2rem));
+      margin: 2.2rem auto 4rem;
+    }
+    .hero-mini {
+      margin-bottom: 2rem;
+    }
+    .hero-mini h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-bottom: 0.45rem;
+    }
+    .hero-mini p {
+      margin: 0;
+      color: #94a3b8;
+      max-width: 65ch;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+    .panel-light {
+      background: var(--bg-light);
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 1.85rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .panel-dark {
+      background: linear-gradient(160deg, #111827 0%, #0b0f19 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 1.85rem;
+      position: sticky;
+      top: 84px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.55rem;
+    }
+    .val-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .tier-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 0.8rem 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .tier-btn span {
+      display: block;
+      font-weight: 500;
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 0.2rem;
+    }
+    .tier-btn.active {
+      border-color: var(--indigo);
+      background: #eef2ff;
+      color: #312e81;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2);
+    }
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .addon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .addon-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .addon-item input { accent-color: var(--indigo); width: 16px; height: 16px; }
+    .total-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .total-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin: 0.35rem 0;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .finance-line {
+      font-size: 0.88rem;
+      color: #a7f3d0;
+      margin-bottom: 1.35rem;
+    }
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 0.32rem;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .fill-indigo { background: var(--indigo); }
+    .fill-cyan { background: var(--cyan); }
+    .fill-emerald { background: var(--emerald); }
+    .btn-print {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.4);
+    }
+    .btn-print:hover { opacity: 0.95; }
+    @media (max-width: 860px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .panel-dark { position: static; }
+    }
+    @media (max-width: 560px) {
+      .tier-grid, .select-row, .addon-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .btn-print { display: none; }
+      body { background: #ffffff; color: #0f172a; }
+      .panel-dark { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none; }
+      .bar-row-head { color: #0f172a; }
+      .finance-line { color: #047857; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="back-link">&larr; Back to ForgeFlow Studio</a>
+      <span class="demo-pill">Live Demo &bull; US Contractors</span>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="hero-mini">
+      <h1>Home Remodeling &amp; Kitchen Cost Estimator</h1>
+      <p>Configure room size, finish tier, cabinetry, and scope add-ons for an instant itemized project estimate.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="panel-light" aria-label="Remodel configuration">
+        <div>
+          <div class="field-label">
+            <label for="sqft">Kitchen / Remodel Area (Sq. Ft.)</label>
+            <span class="val-badge" id="sqftVal">220 sq ft</span>
+          </div>
+          <input type="range" id="sqft" min="80" max="600" step="10" value="220" />
+        </div>
+
+        <div>
+          <div class="field-label"><span>Finish Quality Tier</span></div>
+          <div class="tier-grid" id="tierGrid">
+            <button type="button" class="tier-btn" data-rate="115">Standard<span>$115 / sq ft</span></button>
+            <button type="button" class="tier-btn active" data-rate="175">Mid-Range<span>$175 / sq ft</span></button>
+            <button type="button" class="tier-btn" data-rate="260">Luxury<span>$260 / sq ft</span></button>
+          </div>
+        </div>
+
+        <div class="select-row">
+          <div>
+            <div class="field-label"><label for="cabinetry">Cabinetry</label></div>
+            <select id="cabinetry">
+              <option value="3800">Stock Shaker (+$3,800)</option>
+              <option value="7400" selected>Semi-Custom Maple (+$7,400)</option>
+              <option value="13500">Full Custom Walnut (+$13,500)</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label"><label for="countertop">Countertops</label></div>
+            <select id="countertop">
+              <option value="1900">Butcher Block / Laminate (+$1,900)</option>
+              <option value="4200" selected>Engineered Quartz (+$4,200)</option>
+              <option value="6800">Natural Marble / Quartzite (+$6,800)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label"><span>Scope Add-Ons</span></div>
+          <div class="addon-grid">
+            <label class="addon-item">
+              <input type="checkbox" class="addon-cb" value="3200" checked />
+              Center Island (+$3,200)
+            </label>
+            <label class="addon-item">
+              <input type="checkbox" class="addon-cb" value="2400" />
+              Plumbing Relocation (+$2,400)
+            </label>
+            <label class="addon-item">
+              <input type="checkbox" class="addon-cb" value="1850" checked />
+              Recessed LED Lighting (+$1,850)
+            </label>
+            <label class="addon-item">
+              <input type="checkbox" class="addon-cb" value="4600" />
+              Pro Appliance Package (+$4,600)
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-dark" aria-label="Estimated cost summary">
+        <span class="total-kicker">Estimated Project Investment</span>
+        <div class="total-price" id="totalCost">$55,150</div>
+        <div class="finance-line" id="monthlyEst">Est. Financing: ~$1,064/mo for 60 months</div>
+
+        <div class="breakdown-list">
+          <div>
+            <div class="bar-row-head">
+              <span>Base Construction &amp; Labor</span>
+              <strong id="baseCost">$38,500</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill fill-indigo" id="barBase" style="width: 70%"></div></div>
+          </div>
+
+          <div>
+            <div class="bar-row-head">
+              <span>Cabinetry &amp; Countertops</span>
+              <strong id="materialsCost">$11,600</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill fill-cyan" id="barMaterials" style="width: 21%"></div></div>
+          </div>
+
+          <div>
+            <div class="bar-row-head">
+              <span>Selected Scope Add-Ons</span>
+              <strong id="addonsCost">$5,050</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill fill-emerald" id="barAddons" style="width: 9%"></div></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save Quote</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const sqftEl = document.getElementById("sqft");
+    const sqftValEl = document.getElementById("sqftVal");
+    const tierBtns = document.querySelectorAll(".tier-btn");
+    const cabinetryEl = document.getElementById("cabinetry");
+    const countertopEl = document.getElementById("countertop");
+    const addonCbs = document.querySelectorAll(".addon-cb");
+
+    let activeRate = 175;
+
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    const calculate = () => {
+      const sqft = Number(sqftEl.value);
+      sqftValEl.textContent = `${sqft} sq ft`;
+
+      const base = sqft * activeRate;
+      const materials = Number(cabinetryEl.value) + Number(countertopEl.value);
+      let addons = 0;
+      addonCbs.forEach((cb) => {
+        if (cb.checked) addons += Number(cb.value);
+      });
+
+      const total = base + materials + addons;
+      const monthly = Math.round((total * 1.158) / 60);
+
+      document.getElementById("totalCost").textContent = fmt(total);
+      document.getElementById("monthlyEst").textContent = `Est. Financing: ~${fmt(monthly)}/mo for 60 months`;
+      document.getElementById("baseCost").textContent = fmt(base);
+      document.getElementById("materialsCost").textContent = fmt(materials);
+      document.getElementById("addonsCost").textContent = fmt(addons);
+
+      document.getElementById("barBase").style.width = `${(base / total) * 100}%`;
+      document.getElementById("barMaterials").style.width = `${(materials / total) * 100}%`;
+      document.getElementById("barAddons").style.width = `${(addons / total) * 100}%`;
+    };
+
+    tierBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tierBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRate = Number(btn.dataset.rate);
+        calculate();
+      });
+    });
+
+    [sqftEl, cabinetryEl, countertopEl, ...addonCbs].forEach((el) => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
